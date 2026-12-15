@@ -86,7 +86,7 @@ def run_once(raw_json_path: Path) -> dict:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--runs", type=int, default=1)
+    parser.add_argument("--runs", type=_positive_int, default=1)
     parser.add_argument("--output", type=Path, default=Path("artemis_results.csv"))
     parser.add_argument("--raw-json", type=Path, default=Path("artemis_raw.json"))
     args = parser.parse_args()
