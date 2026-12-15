@@ -11,6 +11,16 @@ import psutil
 TEST_PREFIX = "test_benchmark_"
 
 
+def _positive_int(value):
+    try:
+        ivalue = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"{value!r} is not an integer")
+    if ivalue < 1:
+        raise argparse.ArgumentTypeError("must be at least 1")
+    return ivalue
+
+
 def _total_rss(procs):
     total = 0
     for p in procs:
