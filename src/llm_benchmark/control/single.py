@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Optional
 
 
 class SingleForLoop:
@@ -18,15 +18,17 @@ class SingleForLoop:
         return sum(arr)
 
     @staticmethod
-    def max_list(v: List[int]) -> int:
+    def max_list(v: List[int]) -> Optional[int]:
         """Maximum value in a vector
 
         Args:
             v (List[int]): Vector of integers
 
         Returns:
-            int: Maximum value in the vector
+            Optional[int]: Maximum value in the vector, or None if empty
         """
+        if not v:
+            return None
         max_val = v[0]
         for i in range(1, len(v)):
             if v[i] > max_val:

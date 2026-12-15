@@ -43,8 +43,12 @@ class Sort:
             n (int): Number of maximum values to find
 
         Returns:
-            List[int]: List of maximum n values
+            List[int]: List of maximum n values (clamped to len(v)); empty if
+            n <= 0 or v is empty
         """
+        n = min(n, len(v))
+        if n <= 0:
+            return []
         tmp = v.copy()
         ret = [-maxsize - 1] * n
         for i in range(n):
